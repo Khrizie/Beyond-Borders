@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+/* Theme Config */
+@theme {
+  --font-poppins: "Poppins", sans-serif;
+  --color-primary: #004225;
+  --color-secondary: #618264;
+  --color-tertiary: #b0b0b0;
+}
+
+/* Base Styles */
+@layer base {
+  body { @apply font-poppins text-black/80 bg-white; }
+  .container { @apply max-w-7xl mx-auto px-6 md:px-12; }
+  h1 { @apply text-[clamp(2.5rem,6vw,4.5rem)] font-bold; }
+  h2 { @apply text-[clamp(2rem,5vw,3rem)] font-bold; }
+
+  /* Title Brush Highlight */
+  .underline-effect {
+    @apply relative inline-block z-10;
+  }
+  .underline-effect::after {
+    content: "";
+    @apply absolute left-0 bottom-2 w-full h-3 bg-secondary/20 -z-10 rounded-full;
+  }
+}
+
+/* Components Styles */
+@layer components {
+  /* Simplified desktop navigation */
+  .headerNav ul { @apply flex flex-row items-center gap-10 md:static md:w-auto md:h-auto md:opacity-100; }
+  
+  /* Required to position collage images relative to this box */
+  .h-collage { @apply relative h-[450px] md:h-[550px]; }
+}
